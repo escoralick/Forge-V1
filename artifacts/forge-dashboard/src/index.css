@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: 'Outfit', sans-serif;
+  --font-display: 'Cinzel', serif;
+
+  --color-background: hsl(240 10% 4%);
+  --color-foreground: hsl(0 0% 98%);
+  
+  --color-primary: hsl(24.6 95% 53.1%); /* Ember orange */
+  --color-primary-foreground: hsl(0 0% 100%);
+  
+  --color-secondary: hsl(240 4% 16%);
+  --color-secondary-foreground: hsl(0 0% 98%);
+  
+  --color-muted: hsl(240 5% 12%);
+  --color-muted-foreground: hsl(240 5% 65%);
+  
+  --color-accent: hsl(0 84% 60%); /* Boss red */
+  --color-accent-foreground: hsl(0 0% 98%);
+  
+  --color-destructive: hsl(0 62.8% 30.6%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+  
+  --color-border: hsl(240 6% 16%);
+  --color-input: hsl(240 6% 16%);
+  --color-ring: hsl(24.6 95% 53.1%);
+  
+  --color-card: hsl(240 6% 7%);
+  --color-card-foreground: hsl(0 0% 98%);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(234, 88, 12, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(220, 38, 38, 0.03) 0%, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-wide font-bold;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 10px rgba(234, 88, 12, 0.5), 0 0 20px rgba(234, 88, 12, 0.3);
+  }
+  .box-glow {
+    box-shadow: 0 0 15px rgba(234, 88, 12, 0.2), inset 0 0 10px rgba(234, 88, 12, 0.1);
+  }
+  .bg-glass {
+    @apply bg-card/80 backdrop-blur-md border border-border/50;
+  }
+}

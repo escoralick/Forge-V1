@@ -1,0 +1,18 @@
+packages:
+  "framer-motion": "For fluid RPG-style animations, progress bars, and quest completion pops."
+  "clsx": "Utility for conditionally joining classNames."
+  "tailwind-merge": "Utility for merging Tailwind classes safely without style conflicts."
+  "lucide-react": "For beautiful consistent icons."
+
+images:
+  - path: "artifacts/forge-dashboard/public/images/forge-bg.png"
+    description: "Dark fantasy blacksmith forge background, glowing orange embers, subtle magical blue lighting, depth of field, high quality concept art style, extremely dark and atmospheric"
+    aspect_ratio: "16:9"
+  - path: "artifacts/forge-dashboard/public/images/boss-monster.png"
+    description: "Silhouette of a terrifying dark fantasy boss monster, glowing red eyes, jagged armor, smoke and shadows, dark background, RPG style"
+    aspect_ratio: "1:1"
+
+notes:
+  - "App is a frontend-only prototype utilizing React Context for state management."
+  - "No backend API required. Data is stored in memory for the session."
+  - "Uses Tailwind v4 with a custom dark zinc and glowing ember theme."

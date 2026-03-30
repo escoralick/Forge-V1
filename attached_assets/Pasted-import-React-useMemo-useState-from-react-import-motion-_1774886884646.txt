@@ -1,0 +1,209 @@
+import React, { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Card, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
+import { Progress } from '@/components/ui/progress';
+import { Input } from '@/components/ui/input';
+import { Badge } from '@/components/ui/badge';
+import { Dumbbell, Sun, Moon, Brain, Flame, Trophy } from 'lucide-react';
+
+export default function GoalRPGPrototype() {
+  const [sleep, setSleep] = useState(7);
+  const [energy, setEnergy] = useState(7);
+  const [tasks, setTasks] = useState({
+    water: false,
+    sunlight: false,
+    workout: false,
+    reading: false,
+    sleepTarget: false,
+    proteinGoal: false,
+    mobility: false,
+  });
+
+  const [goal, setGoal] = useState('Strength');
+  const [gender, setGender] = useState('Masculino');
+  const [premium, setPremium] = useState(false);
+  const [streak, setStreak] = useState(4);
+
+  const nicheMissions = {
+    Strength: [
+      { name: 'Compound lift session', xp: 30 },
+      { name: 'Protein target reached', xp: 20 },
+      { name: 'Grip training', xp: 15 }
+    ],
+    Hypertrophy: [
+      { name: 'Progressive overload', xp: 30 },
+      { name: 'Mind-muscle focus', xp: 15 },
+      { name: 'Protein surplus', xp: 20 }
+    ],
+    'Fat Loss': [
+      { name: 'Calorie control', xp: 25 },
+      { name: '8k steps', xp: 20 },
+      { name: 'Conditioning block', xp: 20 }
+    ]
+  };
+
+  const toggleTask = (key) => {
+    setTasks((prev) => ({ ...prev, [key]: !prev[key] }));
+  };
+
+  const xp = useMemo(() => Object.values(tasks).filter(Boolean).length * 20 + streak * 5, [tasks, streak]);
+  const level = Math.floor(xp / 100) + 1;
+
+  const hormonalScore = useMemo(() => {
+    const base = gender === 'Masculino' ? 50 : 55;
+        let score = base;
+    if (sleep >= 8) score += 20;
+    if (tasks.sunlight) score += 10;
+    if (tasks.workout) score += 15;
+    if (energy >= 8) score += 5;
+        return Math.min(score, 100);
+  }, [sleep, energy, tasks]);
+
+  const suggestedTraining = useMemo(() => {
+    if (sleep < 6) return 'Recovery + mobility + nasal breathing + 20 min walk';
+    if (energy >= 8 && goal === 'Hypertrophy') return 'Heavy hypertrophy split + progressive overload';
+    if (goal === 'Fat Loss') return 'Circuit training + incline walk';
+    return 'Moderate strength session + core + mobility';
+  }, [sleep, energy, goal]);
+
+  const nextRank = level >= 10 ? 'Elite' : level >= 5 ? 'Disciplined' : 'Initiate';
+  const weeklyScore = xp + hormonalScore;
+
+  const statCards = [
+    { label: 'Strength', value: tasks.workout ? 78 : 52, icon: Dumbbell },
+    { label: 'Energy', value: energy * 10, icon: Flame },
+    { label: 'Focus', value: tasks.reading ? 74 : 50, icon: Brain },
+    { label: 'Recovery', value: sleep * 10, icon: Moon },
+    { label: 'Hormonal Score', value: hormonalScore, icon: Sun },
+  ];
+
+  return (
+    <div className="min-h-screen bg-zinc-950 text-white p-4 md:p-8">
+      <div className="max-w-5xl mx-auto grid gap-6">
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+          <h1 className="text-3xl font-bold">Forge Dashboard</h1>
+          <p className="text-zinc-400 mt-1">Construa seu corpo, disciplina e performance como um jogo.</p>
+        </motion.div>
+
+        <Card className="bg-zinc-900 border-zinc-800 rounded-2xl">
+          <CardContent className="p-6 grid md:grid-cols-3 gap-6">
+            <div>
+              <p className="text-sm text-zinc-400">Level</p>
+              <p className="text-4xl font-bold">{level}</p>
+              <Progress value={xp % 100} className="mt-3" />
+              <p className="text-sm mt-2">{xp} XP</p>
+            </div>
+            <div>
+              <p className="text-sm text-zinc-400">Hormonal Score</p>
+              <p className="text-4xl font-bold">{hormonalScore}/100</p>
+              <Progress value={hormonalScore} className="mt-3" />
+            </div>
+            <div>
+              <p className="text-sm text-zinc-400">Weekly Boss</p>
+              <Badge className="mt-2">Iron Week</Badge>
+              <p className="text-sm mt-3 text-zinc-300">5 workouts + 7 sleep targets</p>
+              <p className="text-xs text-zinc-500 mt-2">Rank: {nextRank}</p>
+              <p className="text-xs text-zinc-500">Weekly Score: {weeklyScore}</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <div className="grid md:grid-cols-5 gap-4">
+          {statCards.map((stat) => {
+            const Icon = stat.icon;
+            return (
+              <Card key={stat.label} className="bg-zinc-900 border-zinc-800 rounded-2xl">
+                <CardContent className="p-4">
+                  <Icon className="w-5 h-5 mb-2" />
+                  <p className="text-sm text-zinc-400">{stat.label}</p>
+                  <p className="text-xl font-semibold">{stat.value}</p>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+
+        <Card className="bg-zinc-900 border-zinc-800 rounded-2xl">
+          <CardContent className="p-6 grid md:grid-cols-2 gap-6">
+            <div>
+              <h2 className="text-xl font-semibold mb-4">Daily Missions</h2>
+              {Object.keys(tasks).map((task) => (
+                <Button
+                  key={task}
+                  variant={tasks[task] ? 'default' : 'outline'}
+                  className="w-full justify-between mb-2 rounded-xl transition-all duration-300 hover:scale-[1.02]"
+                  onClick={() => toggleTask(task)}
+                >
+                  <span>{tasks[task] ? '✓' : '○'} {task}</span>
+                  <span className="text-xs">20 XP</span>
+                </Button>
+              ))}
+
+              <h3 className="font-medium mt-5 mb-3">Missões do nicho {goal}</h3>
+              {nicheMissions[goal]?.map((mission) => (
+                <div key={mission.name} className="flex justify-between text-sm text-zinc-300 mb-2 bg-zinc-800 rounded-xl px-3 py-2">
+                  <span>{mission.name}</span>
+                  <span>{mission.xp} XP</span>
+                </div>
+              ))}
+            </div>
+
+            <div>
+              <h2 className="text-xl font-semibold mb-4">Daily Inputs</h2>
+              <label className="text-sm text-zinc-400">Objetivo</label>
+              <Input value={goal} onChange={(e) => setGoal(e.target.value)} className="mb-4" />
+              <label className="text-sm text-zinc-400">Sexo</label>
+              <Input value={gender} onChange={(e) => setGender(e.target.value)} className="mb-4" />
+              <label className="text-sm text-zinc-400">Horas de sono</label>
+              <Input type="number" value={sleep} onChange={(e) => setSleep(Number(e.target.value))} className="mb-4" />
+
+              <label className="text-sm text-zinc-400">Energia (1-10)</label>
+              <Input type="number" value={energy} onChange={(e) => setEnergy(Number(e.target.value))} className="mb-4" />
+
+              <h3 className="font-medium mt-4">Suggested Training</h3>
+              <p className="text-xs text-zinc-500 mt-1">Adaptive based on sleep, energy and goal</p>
+              <p className="text-zinc-300 mt-2">{suggestedTraining}</p>
+              <p className="text-xs text-zinc-500 mt-3">Interface tip: use animated transitions, glowing cards, and progress rings in future versions for stronger engagement.</p>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-zinc-900 border-zinc-800 rounded-2xl shadow-2xl">
+          <CardContent className="p-6">
+            <div className="flex items-center gap-2 mb-3">
+              <Trophy className="w-5 h-5" />
+              <h2 className="text-xl font-semibold">Missões Extras</h2>
+            </div>
+            <div className="grid md:grid-cols-4 gap-3">
+              {['Cold shower', '8k steps', 'No sugar today', 'Read 10 pages', '10 min posture work', 'No phone first 30 min'].map((quest) => (
+                <Button key={quest} variant="outline" className="rounded-xl">{quest}</Button>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card className="bg-zinc-900 border-zinc-800 rounded-2xl shadow-2xl">
+          <CardContent className="p-6">
+            <div className="flex items-center justify-between mb-4">
+              <h2 className="text-xl font-semibold">Área Premium</h2>
+              <Button onClick={() => setPremium(!premium)} className="rounded-xl">
+                {premium ? 'Premium Ativo' : 'Desbloquear Premium'}
+              </Button>
+            </div>
+            {premium ? (
+              <div className="text-sm text-zinc-300 space-y-2">
+                <p>• Relatório semanal com IA</p>
+                <p>• Plano avançado adaptativo</p>
+                <p>• Análise hormonal detalhada</p>
+                <p>• Projeção corporal mensal</p>
+              </div>
+            ) : (
+              <p className="text-sm text-zinc-500">Assine para desbloquear recursos avançados.</p>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
